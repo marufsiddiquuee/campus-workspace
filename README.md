@@ -4,7 +4,7 @@
 Student: Md. Maruf Siddique (C253085)
 
 - **Live site:** https://campus-workspace-ks5a.vercel.app
-- **Source code:** [`campus-workspace/`](campus-workspace/)
+- **Source code:** https://github.com/marufsiddiquuee/campus-workspace
 - **AI-assisted development log:** [`AI_DEVELOPMENT_LOG.md`](AI_DEVELOPMENT_LOG.md)
 
 Campus Workspace extends the Secure Login Portal and Notes project from Week 14. It is a React single-page application backed by Firebase Authentication and Cloud Firestore. Students sign in with an institutional `@ac.bd` email, verify it, and keep private notes. Each note can be flipped like an index card to test recall.
