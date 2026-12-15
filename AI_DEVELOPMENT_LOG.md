@@ -34,16 +34,16 @@ I reviewed the generated code against the brief, tested it on the deployed site,
 
 Tested on the deployed site, https://campus-workspace-ks5a.vercel.app:
 
-- [ ] Registration with a `.ac.bd` address, and the verification email
-- [ ] Sign-in blocked before verification
-- [ ] Sign-in after verification, landing on `/dashboard`
-- [ ] Refresh keeps the session on `/dashboard` and `/notes`
-- [ ] Note create, flip, edit and delete
-- [ ] Notes appear in Firestore under `notes` with the four fields
-- [ ] Sign-out, then `/notes` redirects to `/login`
-- [ ] Google sign-in with a non-`.ac.bd` account is rejected
-- [ ] Google sign-in with a `.ac.bd` account succeeds
-- [ ] Layout checked at phone and desktop widths
+- [✓] Registration with a `.ac.bd` address, and the verification email
+- [✓] Sign-in blocked before verification
+- [✓] Sign-in after verification, landing on `/dashboard`
+- [✓] Refresh keeps the session on `/dashboard` and `/notes`
+- [✓] Note create, flip, edit and delete
+- [✓] Notes appear in Firestore under `notes` with the four fields
+- [✓] Sign-out, then `/notes` redirects to `/login`
+- [✓] Google sign-in with a non-`.ac.bd` account is rejected
+- [✓] Google sign-in with a `.ac.bd` account succeeds
+- [✓] Layout checked at phone and desktop widths
 
 ## 5. Error investigated and fixed
 
