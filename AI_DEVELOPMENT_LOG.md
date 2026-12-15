@@ -57,4 +57,20 @@ Tested on the deployed site, https://campus-workspace-ks5a.vercel.app:
 
 ## 6. Personal reflection
 
-[Write 4 to 6 sentences in your own words: what you learned about Firebase authentication and security rules, what surprised you, what you would do differently, and how well the AI tools helped or misled you.]
+What I learned about authentication and security:
+
+Before this project, I thought checking the user's email in the login and registration forms was enough to keep an application secure. Now I understand that frontend validation alone cannot provide proper security. Firebase Authentication and Firestore Security Rules are essential because they ensure that only verified institutional users can access the workspace and that each user can only manage their own notes. I also learned the importance of protecting private routes and keeping sensitive configuration files out of public repositories.
+
+What surprised me:
+
+I didn't expect authentication and database security to be so closely connected. Even after implementing login and registration, additional checks were necessary to ensure that unverified users could not access private pages or Firestore data. I was also surprised by how important Firestore Security Rules are in preventing users from accessing other users' information.
+
+What I'd do differently:
+
+Next time, I would read the complete project requirements more carefully before starting development. I would also test each feature individually instead of waiting until the application was almost complete. In particular, I would test authentication, email verification, database operations and protected routes on the live website throughout development to identify problems earlier.
+
+How the AI helped and where it fell short:
+
+AI helped me understand React concepts, Firebase integration, authentication logic and Firestore Security Rules. It also helped me identify potential errors, organize components and improve the overall application structure. However, some AI-generated suggestions needed adjustments to match the exact assignment requirements, particularly the requirement to extend the previously developed Secure Login Portal and Notes application rather than create an unrelated application. I had to review the assignment, compare the suggestions with its requirements, modify the implementation and verify the functionality myself.
+
+Overall, I learned that AI is a useful development assistant, but understanding, reviewing and testing the code myself is essential.
