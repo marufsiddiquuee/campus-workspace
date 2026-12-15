@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // The app uses exactly one collection: notes.
+    match /notes/{noteId} {
+
+      // Authenticated, email verified, and the email ends in @ac.bd (subdomains allowed).
+      function isInstitutionalUser() {
+        return request.auth != null
+          && request.auth.token.email_verified == true
+          && request.auth.token.email.matches('^[^@\\s]+@([A-Za-z0-9-]+\\.)*ac\\.bd$');
+      }
+
+      // Exactly the four required fields, with valid types and lengths.
+      function isValidNote(data) {
+        return data.keys().hasOnly(['title', 'content', 'userId', 'createdAt'])
+          && data.title is string
+          && data.title.size() >= 1 && data.title.size() <= 120
+          && data.content is string
+          && data.content.size() >= 1 && data.content.size() <= 2000
+          && data.userId is string
+          && data.createdAt is timestamp;
+      }
+
+      // Read and delete: only your own documents.
+      allow read, delete: if isInstitutionalUser()
+                          && resource.data.userId == request.auth.uid;
+
+      // Create: owner must be the caller, and createdAt is set by the server.
+      allow create: if isInstitutionalUser()
+                    && isValidNote(request.resource.data)
+                    && request.resource.data.userId == request.auth.uid
+                    && request.resource.data.createdAt == request.time;
+
+      // Update: only your own document. Owner and creation time cannot change.
+      allow update: if isInstitutionalUser()
+                    && resource.data.userId == request.auth.uid
+                    && isValidNote(request.resource.data)
+                    && request.resource.data.userId == resource.data.userId
+                    && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

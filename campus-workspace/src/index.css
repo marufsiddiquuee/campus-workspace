@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* Palette: warm paper, ink navy, terracotta margin red. */
+:root {
+  --background: #f4efe4;
+  --foreground: #1d2630;
+  --card: #fffdf7;
+  --card-foreground: #1d2630;
+  --primary: #1f3b4d;
+  --primary-foreground: #fffdf7;
+  --secondary: #ebe3d1;
+  --secondary-foreground: #1d2630;
+  --muted: #efe9dc;
+  --muted-foreground: #5d6670;
+  --accent: #b4532a;
+  --accent-foreground: #fffdf7;
+  --destructive: #a2303b;
+  --destructive-foreground: #fffdf7;
+  --success: #2c6a55;
+  --success-soft: #dcebe3;
+  --warning: #9a6312;
+  --warning-soft: #f7e8c9;
+  --border: #d8cdb8;
+  --input: #cfc3ab;
+  --ring: #1f3b4d;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    /* Faint dot grid, like graph paper on a desk. */
+    background-image: radial-gradient(circle at 1px 1px, rgba(29, 38, 48, 0.07) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  :focus-visible {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Index-card look: ruled lines with a red margin. */
+  .ruled-paper {
+    background-color: var(--card);
+    background-image:
+      linear-gradient(
+        90deg,
+        transparent 2.6rem,
+        rgba(180, 83, 42, 0.45) 2.6rem,
+        rgba(180, 83, 42, 0.45) calc(2.6rem + 1px),
+        transparent calc(2.6rem + 1px)
+      ),
+      repeating-linear-gradient(
+        180deg,
+        transparent 0,
+        transparent 1.7rem,
+        rgba(93, 140, 170, 0.22) 1.7rem,
+        rgba(93, 140, 170, 0.22) calc(1.7rem + 1px)
+      );
+  }
+
+  /* Flashcard flip. */
+  .flip-scene {
+    perspective: 1400px;
+  }
+
+  .flip-inner {
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .flip-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .flip-face-back {
+    transform: rotateY(180deg);
+  }
+
+  .animate-rise {
+    animation: rise 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flip-inner,
+    .animate-rise {
+      transition: none;
+      animation: none;
+    }
+  }
+}
